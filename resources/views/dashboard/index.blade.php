@@ -1,0 +1,9 @@
+@extends('layouts.app')
+@section('title','Dashboard')
+@section('content')
+<div class="page-heading"><div><p class="eyebrow">RINGKASAN KEUANGAN</p><h1>Dashboard</h1><p class="muted">Pantau kondisi kas dan aktivitas transaksi desa.</p></div><a class="btn btn-primary" href="{{ route('transactions.create') }}">＋ Catat transaksi</a></div>
+<div class="welcome-panel"><div><span class="welcome-label">KAS DESA SAAT INI</span><h2>Rp {{ number_format($balance,0,',','.') }}</h2><p>Saldo dihitung dari transaksi yang telah disetujui.</p></div><div class="welcome-icon">▣</div></div>
+<div class="stats-grid"><div class="stat-card"><span>Total Pemasukan Disetujui</span><strong class="green">Rp {{ number_format($income,0,',','.') }}</strong><small>Akumulasi pemasukan</small></div><div class="stat-card"><span>Total Pengeluaran Disetujui</span><strong class="red">Rp {{ number_format($expense,0,',','.') }}</strong><small>Akumulasi pengeluaran</small></div><div class="stat-card"><span>Menunggu Verifikasi</span><strong>{{ $pending }}</strong><small>Transaksi perlu diperiksa</small></div></div>
+<div class="section-card"><div class="section-head"><div><h3>Transaksi terbaru</h3><p class="muted">Aktivitas pencatatan terakhir</p></div><a href="{{ route('transactions.index') }}" class="text-link">Lihat semua →</a></div>
+<div class="table-wrap"><table><thead><tr><th>Kode / Uraian</th><th>Tanggal</th><th>Jenis</th><th>Nominal</th><th>Status</th></tr></thead><tbody>@forelse($recent as $item)<tr><td><b>{{ $item->code }}</b><small>{{ $item->description }}</small></td><td>{{ $item->transaction_date->format('d/m/Y') }}</td><td>{{ $item->type === 'income' ? 'Pemasukan' : 'Pengeluaran' }}</td><td class="amount">Rp {{ number_format($item->amount,0,',','.') }}</td><td><span class="status status-{{ $item->status }}">{{ ucfirst($item->status) }}</span></td></tr>@empty<tr><td colspan="5" class="empty">Belum ada transaksi.</td></tr>@endforelse</tbody></table></div></div>
+@endsection

@@ -1,0 +1,7 @@
+@extends('layouts.app')
+@section('title','Buku Kas Umum')
+@section('content')
+<div class="page-heading"><div><p class="eyebrow">REKAPITULASI KAS</p><h1>Buku Kas Umum</h1><p class="muted">Hanya transaksi yang telah disetujui ditampilkan di sini.</p></div></div>
+<div class="section-card"><form class="filter-bar" method="GET"><label>Dari<input type="date" name="from" value="{{ request('from') }}"></label><label>Sampai<input type="date" name="to" value="{{ request('to') }}"></label><select name="type"><option value="">Semua jenis</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select><button class="btn btn-dark">Tampilkan</button></form>
+<div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kode / Uraian</th><th>Pemasukan</th><th>Pengeluaran</th><th>Saldo berjalan</th></tr></thead><tbody>@php($saldo=0)@forelse($transactions as $t)@php($saldo += $t->type==='income'?(float)$t->amount:-(float)$t->amount)<tr><td>{{ $t->transaction_date->format('d/m/Y') }}</td><td><b>{{ $t->code }}</b><small>{{ $t->description }}</small></td><td class="green">{{ $t->type==='income'?'Rp '.number_format($t->amount,0,',','.'): '—' }}</td><td class="red">{{ $t->type==='expense'?'Rp '.number_format($t->amount,0,',','.'): '—' }}</td><td><b>Rp {{ number_format($saldo,0,',','.') }}</b></td></tr>@empty<tr><td colspan="5" class="empty">Belum ada transaksi disetujui pada periode ini.</td></tr>@endforelse</tbody></table></div></div>
+@endsection

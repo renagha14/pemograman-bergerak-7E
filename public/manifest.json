@@ -1,0 +1,18 @@
+{
+  "name": "KasDesa.id - Administrasi Keuangan Desa",
+  "short_name": "KasDesa",
+  "description": "Pencatatan transaksi, verifikasi, Buku Kas Umum, dan laporan keuangan desa.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f8f6",
+  "theme_color": "#124532",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
